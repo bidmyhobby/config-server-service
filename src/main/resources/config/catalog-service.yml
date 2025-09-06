@@ -1,0 +1,26 @@
+server:
+  port: 8081
+
+#aws:
+#  s3:
+#    bucket:
+#      name: bid-my-hobby
+#      metadata-prefix: metadata/
+#      images-prefix: images/
+#  region: ap-south-1
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+aws:
+  s3:
+    bucket:
+      name: ${AWS_S3_BUCKET_NAME:bidmyhobby-catalog}
+      metadata-prefix: ${AWS_S3_METADATA_PREFIX:metadata/}
+      images-prefix: ${AWS_S3_IMAGES_PREFIX:images/}
+  region: ap-south-1
+  lambda:
+    function:
+      image-processor: ${AWS_LAMBDA_IMAGE_PROCESSOR:bidmyhobby-image-processor}
